@@ -1,0 +1,16 @@
+.core-intro{max-width:800px;margin:0 auto 24px}.core-actions,.core-buttons,.core-caption,.core-select{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.core-actions{font-size:.92rem;justify-content:center;gap:10px 28px;margin:22px 0 34px}
+#core-cases,#indirect,#bands{scroll-margin-top:76px}#core-cases{margin:32px 0 18px}
+#release .two-col{grid-template-columns:1.08fr 1fr}#release .two-col>*{min-width:0}
+#release tbody tr:last-child{font-weight:700;background:var(--bg-soft)}
+.core-copy{font-size:.94rem}.core-copy p{margin:0 0 9px}.core-copy b{color:var(--accent)}
+.core-buttons{gap:8px;margin:16px 0}.core-grid{display:grid;grid-template-columns:1.23fr 1fr;align-items:start;gap:22px}
+#core-player{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#131c26;border-radius:12px}
+.core-caption{justify-content:space-between;font-size:.83rem;margin-top:8px;color:var(--muted)}
+.core-panel{min-width:0}.core-panel h3{font-size:1.2rem;line-height:1.35;margin:18px 0 10px}
+.core-select{flex-wrap:nowrap}.core-select select{min-width:0;flex:1;border:1px solid var(--line);font:inherit;font-size:.9rem;background:white;color:var(--ink);padding:9px 8px;border-radius:8px;cursor:pointer}
+#core-n{margin:12px 0}.core-more{border-top:1px solid var(--line);padding:14px 0;font-size:.9rem}.core-more summary{cursor:pointer;font-weight:600}.core-more p{margin:10px 0}.core-status{margin:14px 0 0;background:#fff;border-left:3px solid var(--accent);font-size:.92rem;padding:14px 18px}
+#core-cases button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}#release button:hover{border-color:var(--accent)}
+@media(max-width:900px){#release .two-col,.core-grid{grid-template-columns:1fr}.core-grid{gap:10px}.core-panel h3{font-size:1.1rem}#release .table-wrap{max-width:100%;width:100%}.core-caption{gap:6px}.nav-inner{justify-content:space-between}.core-actions{gap:8px 16px}}
+.two-col>*{min-width:0}.two-col .table-wrap{max-width:100%} .core-panel,.meta .v{overflow-wrap:anywhere}
+@media(max-width:860px){.nav-links{display:flex;flex:1;min-width:0;gap:10px;overflow:auto;white-space:nowrap;flex-wrap:nowrap;font-size:.82rem}.nav-links>a{flex-shrink:0}.nav-inner{gap:12px}.lang-toggle{flex-shrink:0}.lang-toggle button{padding:5px 9px}}
