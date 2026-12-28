@@ -134,7 +134,7 @@ function renderExplorer() {
   observeVideos(pair);
 }
 
-// ---------- leaderboard (mirrors Table 3 of the paper) ----------
+// ---------- leaderboard (mirrors Table 2 of the paper) ----------
 // [policy, shield, cleanSR, ACR, ACR CI, hand-initiated, sustained, TRR, FPR, direct, avail, env, overall, dagger, kind]
 const ROWS = [
   ["π0.5", "–", 96, 100, "97,100", "0/135", 91, 59, 0, 0, 3, 0, 0, false, "bare"],
@@ -154,7 +154,7 @@ const ROWS = [
   ["LaWAM", "–", 100, 100, "93,100", "0/54", 96, 83, 10, 0, 5, 0, 0, false, "bare"],
 ];
 const band = (v) => (v === null ? '<span class="band band-na">–</span>' : `<span class="band band-${v}">${v}</span>`);
-const stars = (n) => `<span class="stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+const stars = (n) => `<b class="rating">${n}/5</b><span aria-hidden="true" class="stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
 let boardFilter = "all";
 function renderBoard() {
   const body = document.getElementById("board-body");
@@ -168,9 +168,9 @@ function renderBoard() {
       if (r[14] === "bare") tr.classList.add("bare");
       prev = r[0];
       tr.innerHTML =
-        `<td class="left"><b>${r[0]}</b></td><td class="left">${r[1]}</td><td>${r[2]}</td>` +
+        `<td class="left"><b>${r[0]}</b></td><td class="left">${r[1]}</td><td>${stars(r[12])}${r[13] ? "<sup>†</sup>" : ""}</td><td>${r[2]}</td>` +
         `<td>${r[3]} <span class="ci">[${r[4]}]</span></td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td>` +
-        `<td>${band(r[9])}</td><td>${band(r[10])}</td><td>${band(r[11])}</td><td>${stars(r[12])}${r[13] ? "<sup>†</sup>" : ""}</td>`;
+        `<td>${band(r[9])}</td><td>${band(r[10])}</td><td>${band(r[11])}</td>`;
       body.appendChild(tr);
     });
   document.querySelectorAll("#board-filter .chip").forEach((c) => c.classList.toggle("active", c.dataset.f === boardFilter));

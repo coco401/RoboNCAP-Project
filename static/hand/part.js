@@ -29,6 +29,12 @@
  }
  all('[data-rh-task]').forEach(el=>el.onclick=()=>{key=el.dataset.rhTask;show()});
  all('[data-rh-view]').forEach(el=>el.onclick=()=>{view=el.dataset.rhView;show()});
+ const setRig=()=>{
+  const page=document.documentElement.getAttribute('data-lang')==='zh'?'index':'en';
+  document.querySelectorAll('a[data-rig]').forEach(a=>a.setAttribute('href','static/hand/rig/'+page+'.html'));
+ };
+ setRig();
+ new MutationObserver(setRig).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
  const proof=document.querySelector('.rh-proof');
  if(proof){
  proof.addEventListener('play',()=>film.pause());
